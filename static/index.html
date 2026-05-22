@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Workspace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◈</span>
+        <span class="title">Online Workspace</span>
+      </div>
+      <div class="meta" id="meta-root"></div>
+      <div class="spacer"></div>
+      <input type="password" id="token-input" placeholder="Token…" style="background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;width:120px;outline:none;" title="Bearer token" />
+      <div class="badge" id="connection-badge" title="WebSocket">●</div>
+      <button class="btn" id="btn-cmd">⌘</button>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar" id="sidebar">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Filter files…" autocomplete="off" />
+        </div>
+        <div class="tree" id="tree"></div>
+      </aside>
+
+      <section class="stage" id="stage">
+        <div class="editor" id="editor">
+          <div class="editor-header" id="editor-header">
+            <span class="filename" id="filename">Select a file</span>
+            <span class="git-chip" id="git-chip"></span>
+          </div>
+          <pre class="editor-body"><code id="code"></code></pre>
+        </div>
+      </section>
+
+      <aside class="feed" id="feed">
+        <div class="feed-title">Live Activity</div>
+        <div class="feed-list" id="feed-list"></div>
+      </aside>
+    </div>
+
+    <div class="cmd-palette hidden" id="cmd-palette">
+      <div class="cmd-box">
+        <input type="text" id="cmd-input" placeholder="Run command (ls, git, python3…)" autocomplete="off" />
+        <pre class="cmd-output" id="cmd-output"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
